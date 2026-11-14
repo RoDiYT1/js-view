@@ -1,0 +1,53 @@
+*{
+box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    background: #eef2f7;
+    color: #202938;
+}
+.app{
+    max-width: 660px;
+    margin: 60px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+}
+.form-row{
+    display: flex;
+    gap: 10px;
+}
+input{
+    flex: 1;
+    min-width: 0;
+    padding: 5px 10px;
+    border: 1px solid #beef67;
+}
+button{
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+}
+.task{
+    display: flex;
+    align-items: center;
+    gap: 10px 0;
+    border-bottom: 1px solid #beef67;
+}
+.task-text{
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+.task.done .task-text{
+    text-decoration: line-through;
+    color: #beef67;
+}
+.edit-btn{
+    background: #D15EA5;
+}
+.delete-btn{
+    background: #accede;
+}
