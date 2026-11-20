@@ -1,34 +1,69 @@
-let taskInput = document.querySelector('#taskInput');
-let addBtn = document.querySelector('#addBtn');
-let taskList = document.querySelector('#taskList');
-let taskCounter = document.querySelector('#taskCounter');
+let taskInput = document.querySelector("#taskInput");
+let addButton = document.querySelector("#addButton");
+let taskCounter = document.querySelector("#taskCounter");
+let taskList = document.querySelector("#taskList");
+
+function updateCounter(){
+    let count = taskList.querySelectorAll("li").length;
+    taskCounter.textContent = count;
+}
 
 function addTask() {
-    let text = taskInput.value.trim();
-    if (text===""){
-        alert("Please enter a valid task");
+    let text = taskInput.value.trim()
+
+    if (text === "") {
+        alert("Please enter a task");
         return;
     }
-    let li = document.createElement('li');
-
-    li.classList.add('task');
-    let span = document.createElement('span');
-    span.classList.add('task-text');
+    let li = document.createElement("li");
+    li.classList.add("task");
+    let span = document.createElement("span");
+    span.classList.add("task-text");
     span.textContent = text;
 
-    let doneBtn = document.createElement('button');
-    doneBtn.textContent = 'Done';
-    let editBtn = document.createElement('button');
-    editBtn.textContent = 'Edit';
-    editBtn.classList.add('editBtn');
+    let doneButton = document.createElement("button");
+    doneButton.textContent = "Done";
 
-    let deleteBtn = document.createElement('button');
-    deleteBtn.textContent = 'Delete';
-    deleteBtn.classList.add('deleteBtn');
+    doneButton.addEventListener("click", () => {
+        li.classList.toggle("done");
 
-    li.append(span, doneBtn, editBtn, deleteBtn);
-    taskList.appendChild(li);
+    updateCounter()
+    })
+
+    let editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+    editButton.classList.add("edit-btn");
+
+    editButton.addEventListener("click", () => {
+        let newText = prompt("Please enter a task", span.textContent);
+        if (newText === "") {
+            return;
+        }
+        if (newText === "") {
+            alert("Please enter a task");
+            return;
+        }
+        span.textContent = newText.trim();
+    })
+
+
+
+    let deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.classList.add("delete-btn");
+
+    deleteButton.addEventListener("click", () => {
+        let answer = confirm("Are you sure?");
+        if (answer == true) {
+            li.remove();
+        }
+    })
+
+
+    li.append(span, doneButton, editButton, deleteButton);
+    taskList.append(li);
+    updateCounter()
     taskInput.value = '';
-
 }
-addBtn.addEventListener('click', addTask);
+
+addButton.addEventListener("click", addTask);
