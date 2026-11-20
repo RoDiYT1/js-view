@@ -1,0 +1,44 @@
+let news = [
+    {
+        category: "JavaScript",
+        title: "JavaScript for child",
+        description: "The JavaScript library for JavaScript.",
+        date:"20.11.2026"},
+    {
+    category: "Design",
+    title: "Дизайн для чайників",
+    description: "Design for little kids",
+    date: "20.11.2026"},
+
+]
+
+let newsList = document.querySelector("#newsList");
+let newsCount = document.querySelector("#newsCount");
+
+let card = document.createElement("article");
+card.classList.add("news-card");
+card.textContent = news[0].title;
+newsList.append(card)
+newsCount.textContent = 1;
+
+function renderNews(items){
+    let tag=document.createElement("span");
+    tag.classList.add("tag");
+    tag.textContent = items.category;
+
+    let title = document.createElement("h2");
+    title.textContent = items.title;
+
+    let description = document.createElement("p");
+    description.textContent = items.description;
+
+    let date = document.createElement("small");
+    date.textContent = items.date;
+
+
+    card.append(tag, title, description, date);
+    newsList.append(card);
+
+
+}
+renderNews(newsList);
